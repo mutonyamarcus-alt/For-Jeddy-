@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff7f0">
+<title>For Jeddy — A little piece of those days</title>
+<style>
+:root{--ink:#382722;--muted:#806c63;--rose:#c66d7b;--blush:#f8e3df;--gold:#b78a53;--paper:#fffaf5;--line:#ead8cc}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.85 Georgia,"Times New Roman",serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 8% 0%,#f9dcd655,transparent 35%),radial-gradient(ellipse at 92% 40%,#f3e3c655,transparent 35%);z-index:-1}
+.wrap{width:min(900px,91%);margin:auto}.hero{min-height:94svh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;padding:70px 0}
+.hero-inner{max-width:720px}.eyebrow{font:700 .7rem/1.6 system-ui;letter-spacing:.22em;text-transform:uppercase;color:#a66d64}
+.hero h1{font-size:clamp(4rem,15vw,9rem);line-height:.88;letter-spacing:-.075em;font-weight:400;margin:25px 0 20px}.hero h1 span{color:var(--rose);font-style:italic}
+.hero .sub{font-size:clamp(1.05rem,3vw,1.35rem);color:var(--muted);max-width:540px;margin:0 auto}
+.hero .date{margin-top:34px;color:#a88b7c;font: .78rem system-ui;letter-spacing:.15em;text-transform:uppercase}
+.scroll{display:inline-flex;align-items:center;gap:10px;margin-top:42px;text-decoration:none;color:var(--rose);font:700 .75rem system-ui;letter-spacing:.12em;text-transform:uppercase}
+.scroll span{display:inline-grid;place-items:center;border:1px solid #d8a6a0;border-radius:50%;width:34px;height:34px;transition:.25s}.scroll:hover span{transform:translateY(4px)}
+main{padding-bottom:70px}.section{margin:30px 0 78px}.letter{background:#ffffffd9;border:1px solid var(--line);border-radius:28px;padding:clamp(25px,6vw,62px);box-shadow:0 22px 80px #76533b0c;position:relative}
+.letter:before{content:"";position:absolute;inset:9px;border:1px solid #ead8cc70;border-radius:21px;pointer-events:none}
+h2{font-size:clamp(2rem,6vw,3.5rem);line-height:1.12;letter-spacing:-.045em;font-weight:400;margin:14px 0 28px}
+h2 em{color:var(--rose)}p{margin:0 0 1.3em}p:last-child{margin-bottom:0}.opening{font-size:1.2rem}.muted{color:var(--muted)}.rose{color:var(--rose)}
+.divider{display:flex;align-items:center;gap:15px;justify-content:center;margin:45px 0;color:#c59b76}.divider:before,.divider:after{content:"";height:1px;width:70px;background:#e5cdbb}
+.gallery-intro{text-align:center;margin-bottom:25px}.photo-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.frame{border-radius:23px;background:#fff;border:1px solid var(--line);padding:12px;box-shadow:0 12px 35px #805d4810}
+.photo-placeholder{aspect-ratio:4/3;border-radius:15px;background:linear-gradient(145deg,#f7e3dc,#fff1df 55%,#eadfe9);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#9b766d;padding:22px}
+.photo-placeholder .symbol{font-size:2.5rem}.photo-placeholder strong{font-size:1.15rem;font-weight:400}.photo-placeholder small{font: .8rem system-ui;margin-top:8px;color:#a78b81}.caption{font-size:.9rem;color:var(--muted);padding:12px 8px 3px}
+.memories{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.memory{border:1px solid var(--line);background:#ffffffc9;border-radius:21px;padding:25px;transition:transform .25s,box-shadow .25s}.memory:hover{transform:translateY(-4px);box-shadow:0 15px 35px #805d4812}.memory .index{font:700 .68rem system-ui;letter-spacing:.16em;color:var(--gold)}.memory h3{font-size:1.4rem;font-weight:400;margin:8px 0}.memory p{font-size:.96rem;color:var(--muted);margin:0}
+.center{text-align:center}.quote{font-size:clamp(1.35rem,4vw,2.2rem);line-height:1.55;color:#83575c;max-width:700px;margin:0 auto}
+.interactive{background:linear-gradient(145deg,#fff,#fff5ef);border:1px solid var(--line);border-radius:28px;padding:clamp(26px,5vw,48px);text-align:center}
+button{border:0;border-radius:999px;background:#a95768;color:white;padding:16px 25px;font:700 .85rem system-ui;letter-spacing:.02em;box-shadow:0 9px 25px #a9576828;cursor:pointer;transition:transform .2s,box-shadow .2s}
+button:hover{transform:translateY(-3px);box-shadow:0 14px 30px #a9576835}button:active{transform:scale(.98)}
+#memory{min-height:115px;max-width:620px;margin:25px auto 0;font-size:1.15rem;display:flex;align-items:center;justify-content:center}
+.trophy{margin-top:25px;border:1px dashed #dcb7a6;border-radius:20px;padding:22px;background:#fffaf5}.trophy strong{display:block;font-size:1.3rem;font-weight:400;color:#9b5965}
+.signature{font-size:1.2rem}.end-heart{font-size:2rem;display:block;margin:20px 0}
+footer{text-align:center;padding:30px 0 60px;color:#a58c80;font: .78rem system-ui}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}.reveal.visible{opacity:1;transform:none}
+@media(max-width:650px){.photo-grid,.memories{grid-template-columns:1fr}.hero{min-height:85svh}.letter:before{inset:6px}.memory{padding:22px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<header class="hero wrap">
+<div class="hero-inner">
+<div class="eyebrow">A few days that stayed</div>
+<h1>For <span>Jeddy.</span></h1>
+<p class="sub">A little keepsake of the laughs, the ordinary moments, and the visit I wish had lasted just a bit longer.</p>
+<div class="date">Friday · Little memories · Until next time</div>
+<a class="scroll" href="#letter">Take a little walk through it <span>↓</span></a>
+</div></header>
+<main class="wrap">
+<section id="letter" class="section letter reveal">
+<div class="eyebrow">A note from me, to you</div>
+<h2>Some days, you wish<br>you could <em>rewind.</em></h2>
+<p class="opening">So, I genuinely don't know how to put these past few days into words, but I think I'll try anyway. 🥹❤️</p>
+<p>It's funny how I came here on Friday, thinking I'd just spend some time with family, and now I'm back wishing I could somehow rewind a few days. Not because we had some extraordinary plans or did anything particularly crazy, but because I really, really enjoyed being here with you. And somehow, the little things ended up meaning the most.</p>
+<p>I keep thinking about China Square, and how we sat at the park talking for hours. 😂 It's actually funny because if someone asked me what we did that day, I'd probably struggle to explain just how much I enjoyed it. We took random pictures, talked about all sorts of things, and just sat there together. Nothing complicated. But I think that's what made it so nice 🙂. I didn't need anything else to make the day feel special.</p>
+<p>And aki, the kitchen memories. 😭😂 The fries, the occasional singing (your angelic voice 😂), the potato slicing... I don't even know why I'm remembering that so fondly, but I genuinely am. It's one of those things that probably wouldn't sound particularly interesting to anyone else, but somehow, when I think about it, I can't help smiling. And obviously, I still maintain that my potato-slicing skills deserve recognition. We shall have that rematch.😂😂😂</p>
+<p>I also can't forget the random pictures you kept taking. 😭 Some of them caught me so off guard, but I'm actually glad you took them, Sasa at least you have some pictures of me 😂😂😂...There's something nice about having little pieces of a day you didn't know you'd want to remember so much later.</p>
+<p>Then there's the late-night conversations, until you started telling me not to send more messages so we could sleep ("Like and then we go to sleep.") 😂 Aki, I can literally hear you saying it. Those little moments are probably going to be some of my favourite things to look back on.</p>
+<p>And you know what? I think that's what made this visit so lovely.😌 We didn't have to be doing something exciting every minute. Sometimes we were just talking, sometimes cooking, sometimes laughing at something completely random. It all felt so natural, and I guess I didn't realise how much I'd appreciate that until I was leaving.😭</p>
+<p>I do wish I'd gotten to say goodbye properly, though. 🥹 You went at the wedding, and I left without really having that last little moment together. It would've been nice to see you once more before leaving, even if it was just for a few minutes. But hey, we'll have another visit, and hopefully next time I won't have to leave so soon.😫😫</p>
+<p>For now, I guess I'll just have to settle for looking through the pictures, remembering all the nonsense we got up to, and occasionally laughing at things that probably won't make sense to anyone else. 😂❤️</p>
+<p>Thank you for making these few days so enjoyable, Jeddy. Seriously. I came for a visit, but I ended up with memories I'm already looking forward to revisiting🥹. And I hope when you look back on this little stay too, you'll remember just how much fun we had.</p>
+<p>I love ya, cuz.😭🫵🏻❤️</p>
+<p>And next time, we're making more fries, taking even more random pictures, and hopefully getting a little more time together.</p>
+<p>Until then, don't forget your favourite cousin. (Yes, I said favourite. No appeals allowed. 😌 don't miss my biceps a lot too 🤣🤣🤣.)</p>
+<div class="divider">✦</div><p class="center signature">Love you, Jeddy. <span class="rose">❤️</span></p>
+</section>
+
+<section class="section reveal">
+<div class="gallery-intro"><div class="eyebrow">A few snapshots in words</div><h2>The little things<br><em>that became keepsakes.</em></h2><p class="muted">No grand occasion. Just moments that felt like us.</p></div>
+<div class="photo-grid">
+<figure class="frame"><div class="photo-placeholder"><span class="symbol">☀</span><strong>China Square & the park</strong><small>Hours of talking · random photos · just us</small></div><figcaption class="caption">One of those days you wish you could stretch a little longer.</figcaption></figure>
+<figure class="frame"><div class="photo-placeholder"><span class="symbol">🍟</span><strong>The kitchen chronicles</strong><small>Fries · singing · potato slicing</small></div><figcaption class="caption">A memory that still manages to make you smile.</figcaption></figure>
+</div></section>
+
+<section class="section reveal"><div class="eyebrow">The memory reel</div><h2>Things I can still<br><em>hear and picture.</em></h2>
+<div class="memories">
+<article class="memory"><div class="index">01 / OUT TOGETHER</div><h3>China Square & the park</h3><p>Talking for hours, taking random pictures, and being completely content without needing a big plan.</p></article>
+<article class="memory"><div class="index">02 / KITCHEN TIME</div><h3>Fries and your angelic voice</h3><p>Cooking, singing, and the very serious matter of who actually slices potatoes best. 😂</p></article>
+<article class="memory"><div class="index">03 / CAMERA ROLL</div><h3>The pictures you took</h3><p>Me not being ready, you capturing it anyway—and now being glad those little moments exist.</p></article>
+<article class="memory"><div class="index">04 / PAST BEDTIME</div><h3>“Like and then we go to sleep.”</h3><p>The late-night conversations and your familiar reminder that sleep was, apparently, a thing we needed.</p></article>
+</div></section>
+
+<section class="section interactive reveal"><div class="eyebrow">A little memory, at random</div><h2>Want to <em>rewind</em> for a second?</h2><p class="muted">Open one. Maybe it'll bring a small moment back.</p><button id="pull">Open a little memory ❤️</button><div id="memory" aria-live="polite">A tiny piece of the visit is waiting here…</div>
+<div class="trophy">🏆 <span class="muted">Official and totally unbiased award</span><strong>Supreme Potato-Slicing Champion</strong><span class="muted">Marcus. Until the next rematch, Jeddy may submit her appeal. 😂</span></div>
+</section>
+<section class="section reveal center"><p class="quote">“I don't need to rewind the whole visit. Just a few ordinary moments, for a little longer.”</p><div class="divider">♡</div><p class="signature">Until next time, Jeddy.<br><span class="rose">I love ya, cuz. ❤️</span></p><span class="end-heart">♡</span></section>
+</main>
+<footer class="wrap">Made with love · A keepsake of a visit that went by too quickly</footer>
+<script>
+const memories=[
+"China Square, sitting at the park and talking for hours. I'd happily borrow a little more time from that day.",
+"The fries, the singing, and my elite potato-slicing performance. The rematch is still on. 😂",
+"Those random pictures you took. Sasa at least we have them now, even if I wasn't ready.",
+"“Like and then we go to sleep.” I can hear you saying it even now. 😭",
+"Leaving without that proper little goodbye. Next time, I'm claiming one before I go.",
+"The ordinary moments that didn't feel ordinary once I was back home and thinking about them."
+];let prev=-1;document.getElementById('pull').addEventListener('click',()=>{let n;do{n=Math.floor(Math.random()*memories.length)}while(n===prev);prev=n;document.getElementById('memory').textContent=memories[n]});
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.1});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body></html>
