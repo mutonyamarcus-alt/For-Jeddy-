@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Note for Jeddy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,500&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-1: #fff5f7;
+      --bg-2: #fdf2e9;
+      --bg-3: #f3f0ff;
+      --card-bg: rgba(255, 255, 255, 0.88);
+      --text: #3a2f33;
+      --muted: #7a6870;
+      --accent: #d97b93;
+      --accent-soft: #f7dbe2;
+      --border: rgba(217, 123, 147, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 40px 16px;
+      font-family: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 50%, var(--bg-3) 100%);
+      background-attachment: fixed;
+      line-height: 1.75;
+    }
+
+    .wrapper {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 44px 36px;
+      box-shadow:
+        0 20px 50px rgba(122, 82, 96, 0.09),
+        0 4px 16px rgba(122, 82, 96, 0.04);
+      animation: fadeUp 0.8s ease-out both;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 32px;
+      padding-bottom: 24px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 14px;
+      margin-bottom: 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-radius: 999px;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .message p {
+      margin: 0 0 18px 0;
+      font-size: 1.04rem;
+    }
+
+    .message p:first-child {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .signoff {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px dashed var(--border);
+      font-family: "Playfair Display", Georgia, serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    .footer-note {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 520px) {
+      body {
+        padding: 20px 12px;
+      }
+
+      .card {
+        padding: 30px 22px;
+        border-radius: 18px;
+      }
+
+      h1 {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrapper">
+    <article class="card">
+      <header>
+        <span class="badge">Just a little note</span>
+        <h1>For Jeddy</h1>
+      </header>
+
+      <section class="message">
+        <p>Hyyy Jeddy 😂✌🏻</p>
+        <p>I hope u gud😂. I'm good too, thanks for asking 😂.</p>
+        <p>So, it's been a while since you texted back, and I'll not be dramatic about it because I'm mature (obviously 😭).</p>
+        <p>But what I wanted to say is that I usually get a little worried when someone I feel close to stops texting, especially when I can see they're online 😭😂.</p>
+        <p>Like, if it's about the Christmas tree link, I unsent it, don't worry 😂. I just thought it would be nice if you'd try sending something too.</p>
+        <p>And if it's about me texting a lot 😂, I just wanted to actually get to talk to you before we go back to school.</p>
+        <p>It's been more than a year since we last properly talked before I came over, and I thought it'd be nice if we could actually catch up and chat a lot this time.</p>
+        <p>I hope I haven't made this more awkward than it already is, but this silence is making me feel like I'm talking too much 😤✌🏻.</p>
+        <p>Anyway, it's okay if you're not really emotionally invested in conversations right now. It's okay, honestly 😂. Everyone has their own way of catching up, and I understand that.</p>
+        <p>I just wanted you to know that there's no pressure, no hard feelings and nothing you need to explain.</p>
+        <p>So just know that I'm good, and I hope you are too. 😂❤️</p>
+      </section>
+
+      <p class="signoff">— That's all. No dramatic conclusions today. I'm mature, remember? 😭</p>
+    </article>
+
+    <div class="footer-note">Made with HTML &amp; CSS</div>
+  </main>
+</body>
+</html>
